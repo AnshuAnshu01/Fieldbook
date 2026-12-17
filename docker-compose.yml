@@ -1,0 +1,20 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FRONTEND_ORIGIN: http://localhost:5173
+      DATABASE_URL: sqlite:////app/data/agriculture.db
+    volumes:
+      - prediction_data:/app/data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      VITE_API_URL: http://127.0.0.1:8000
+
+volumes:
+  prediction_data:
